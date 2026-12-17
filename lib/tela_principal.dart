@@ -81,11 +81,12 @@ class _TelaPrincipalState extends State<TelaPrincipal> {
     final nomeArquivo =
         'relatorio_ibge_${DateTime.now().millisecondsSinceEpoch}.txt';
 
+    final caminhoArquivo = 'dados_nomes/$nomeArquivo';
     await Supabase.instance.client.storage
         .from('relatorios_nomes')
-        .uploadBinary(nomeArquivo, bytes);
+        .uploadBinary(caminhoArquivo, bytes);
 
-    mostrarAviso('Salvo no Supabase: $nomeArquivo');
+    mostrarAviso('Salvo no Supabase: dados_nomes/$caminhoArquivo');
   }
 
   void mostrarAviso(String mensagem) {
